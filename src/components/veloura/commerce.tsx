@@ -74,6 +74,19 @@ import {
   StickyAddToCartBar,
   useCompareList,
 } from "./advanced-features";
+import {
+  BestsellersPowerGrid,
+  CompactJournalStrip,
+  DarkHotspotLookbook,
+  DepartmentSwipeRail,
+  FloatingBillboardFeature,
+  HorizontalReviewsStrip,
+  LuxuryBundleStrip,
+  LuxuryMarqueeBar,
+  LuxuryStoryHero,
+  SplitPostersSection,
+  StoryCirclesStrip,
+} from "./luxury-home";
 
 const bannerDrop = campaignImages.two;
 const bannerAccessories = campaignImages.four;
@@ -127,19 +140,93 @@ export function Footer() {
     { label: "Sizing & Exchanges", to: "/contact" },
   ];
 
+  const paymentMethods = ["Cash on Delivery", "JazzCash", "EasyPaisa", "Bank Transfer", "PKR"];
+
   return (
-    <footer className="w-full border-t border-border bg-secondary">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.2fr_1.9fr_1.1fr] lg:px-12">
+    <footer className="footer-obsidian relative w-full overflow-hidden bg-[#0F172A] text-white">
+      {/* Top Private List Membership Strip (Cool Mist Light Band) */}
+      <div className="border-t border-border bg-muted text-foreground">
+        <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-12 lg:py-16">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-sage">
+              The Private List
+            </p>
+            <h2 className="mt-2 font-display text-4xl leading-[1.02] text-foreground sm:text-5xl">
+              First access to drops &amp; private edits.
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">
+              Join our quiet dispatch for seasonal releases, restocked sizes, and early member offers — no clutter, ever.
+            </p>
+          </div>
+
+          <form
+            className="w-full"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (email.trim()) {
+                setDone(true);
+                setEmail("");
+              }
+            }}
+          >
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <label className="sr-only" htmlFor="footer-email">
+                Email address
+              </label>
+              <input
+                id="footer-email"
+                type="email"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="Enter your email address"
+                className="h-12 min-w-0 flex-1 rounded-full border border-input bg-white px-5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
+              />
+              <Button
+                type="submit"
+                size="lg"
+                className="h-12 shrink-0 rounded-full bg-primary px-7 text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground hover:bg-sage"
+              >
+                Join List <ArrowRight className="size-3.5" />
+              </Button>
+            </div>
+            {done ? (
+              <p role="status" className="mt-3 flex items-center gap-1.5 text-xs font-medium text-sage">
+                <Check className="size-3.5" /> Welcome — you are on the Veloura Apparel Private List.
+              </p>
+            ) : (
+              <p className="mt-3 text-[11px] text-muted-foreground">
+                Unsubscribe anytime. Zero spam, sent only when new collections drop.
+              </p>
+            )}
+          </form>
+        </div>
+      </div>
+
+      {/* Main Architectural Navigation Grid */}
+      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_1.85fr] lg:px-12">
+        {/* Brand Identity & Socials */}
         <div>
           <Link to="/" aria-label="Veloura Apparel home" className="inline-block">
             <Logo className="justify-start text-left" />
           </Link>
-          <p className="mt-5 max-w-xs text-sm leading-6 text-muted-foreground">
+          <p className="mt-5 max-w-xs text-sm leading-6 text-slate-300">
             Modern wardrobe essentials for men, women, and kids — crafted around clean silhouettes, substantial fabrics, and effortless daily pairing.
           </p>
-          <div className="mt-6 flex flex-wrap gap-5 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          <div className="mt-6 space-y-1.5 text-xs text-slate-400">
+            <p>
+              <a
+                href={`mailto:${data?.settings?.contact_email || "support@velouraapparel.store"}`}
+                className="hover:text-white transition-colors"
+              >
+                {data?.settings?.contact_email || "support@velouraapparel.store"}
+              </a>
+            </p>
+            <p>{data?.settings?.address || "Lahore · Karachi · Islamabad — Nationwide Dispatch"}</p>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-2.5 text-[11px] font-medium uppercase tracking-[0.14em]">
             <a
-              className="focus-veloura hover:text-foreground transition-colors"
+              className="rounded-full border border-white/15 px-3.5 py-1.5 text-slate-200 transition-colors hover:border-white hover:text-white"
               href={data?.settings?.instagram_url || "https://instagram.com"}
               target="_blank"
               rel="noreferrer"
@@ -147,7 +234,7 @@ export function Footer() {
               Instagram
             </a>
             <a
-              className="focus-veloura hover:text-foreground transition-colors"
+              className="rounded-full border border-white/15 px-3.5 py-1.5 text-slate-200 transition-colors hover:border-white hover:text-white"
               href={data?.settings?.tiktok_url || "https://tiktok.com"}
               target="_blank"
               rel="noreferrer"
@@ -156,7 +243,7 @@ export function Footer() {
             </a>
             {data?.settings?.facebook_url ? (
               <a
-                className="focus-veloura hover:text-foreground transition-colors"
+                className="rounded-full border border-white/15 px-3.5 py-1.5 text-slate-200 transition-colors hover:border-white hover:text-white"
                 href={data.settings.facebook_url}
                 target="_blank"
                 rel="noreferrer"
@@ -167,14 +254,15 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Navigation Columns */}
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground">Shop</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#94B8B0]">Shop</h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
               {shopLinks.map((item) => (
                 <li key={item.label}>
                   <Link
-                    className="focus-veloura hover:text-foreground transition-colors"
+                    className="hover:text-white transition-colors"
                     to={item.to}
                     {...(item.search ? { search: item.search as never } : {})}
                   >
@@ -186,11 +274,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground">Brand</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#94B8B0]">Brand</h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
               {exploreLinks.map((item) => (
                 <li key={item.label}>
-                  <Link className="focus-veloura hover:text-foreground transition-colors" to={item.to}>
+                  <Link className="hover:text-white transition-colors" to={item.to}>
                     {item.label}
                   </Link>
                 </li>
@@ -199,11 +287,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground">Care</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#94B8B0]">Client Care</h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
               {supportLinks.map((item) => (
                 <li key={item.label}>
-                  <Link className="focus-veloura hover:text-foreground transition-colors" to={item.to}>
+                  <Link className="hover:text-white transition-colors" to={item.to}>
                     {item.label}
                   </Link>
                 </li>
@@ -212,69 +300,44 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => setSizeGuideOpen(true)}
-                  className="focus-veloura hover:text-foreground transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Size Guide
                 </button>
               </li>
               <li>
-                <a className="focus-veloura hover:text-foreground transition-colors" href="/#shopping-help">
+                <a className="hover:text-white transition-colors" href="/#shopping-help">
                   FAQs
                 </a>
               </li>
             </ul>
           </div>
         </div>
-
-        <form
-          className="lg:max-w-sm"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (email.trim()) {
-              setDone(true);
-              setEmail("");
-            }
-          }}
-        >
-          <h3 className="font-display text-3xl leading-tight">Join the Veloura List</h3>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            First access to new releases, seasonal edits, and quiet essentials straight to your inbox.
-          </p>
-          <div className="mt-6 flex items-center gap-2 border-b border-border pb-2">
-            <label className="sr-only" htmlFor="footer-email">
-              Email address
-            </label>
-            <input
-              id="footer-email"
-              type="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="Email address"
-              className="min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground focus-veloura"
-            />
-            <Button type="submit" variant="ghost" size="sm" className="shrink-0 whitespace-nowrap font-semibold">
-              Subscribe
-            </Button>
-          </div>
-          {done ? (
-            <p role="status" className="mt-3 text-xs font-medium text-sage">
-              You are subscribed to Veloura Apparel updates.
-            </p>
-          ) : null}
-        </form>
       </div>
 
-      <div className="border-t border-border/70 px-5 py-5 sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 text-xs text-muted-foreground sm:flex-row">
+      {/* Bottom Legal, Payments & AM Enterprise Bar */}
+      <div className="border-t border-white/10 px-5 py-6 sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 text-xs text-slate-400 lg:flex-row">
           <p>© {new Date().getFullYear()} Veloura Apparel. All rights reserved.</p>
+
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {paymentMethods.map((method) => (
+              <span
+                key={method}
+                className="rounded-sm border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-200"
+              >
+                {method}
+              </span>
+            ))}
+          </div>
+
           <p>
             Built by{" "}
             <a
               href="https://amenterprise.tech"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-foreground underline underline-offset-4 transition-colors hover:text-sage focus-veloura"
+              className="font-semibold text-white underline underline-offset-4 transition-colors hover:text-[#94B8B0]"
             >
               AM Enterprise
             </a>
@@ -547,17 +610,17 @@ export function HomePage() {
 
   return (
     <main className="w-full overflow-x-clip">
-      <HeroCarousel />
-      <TrustStrip />
-      <DepartmentSection />
-      <CategorySection liveProducts={liveProducts} />
-      <SignatureEditShelf products={liveProducts} />
-      <FeaturedCampaignJackets />
-      <BuildYourLook liveProducts={liveProducts} />
-      <CollectionsStrip />
-      <CustomerReviewsSection />
-      <BrandStorySection />
-      <JournalPreview />
+      <LuxuryStoryHero />
+      <StoryCirclesStrip />
+      <LuxuryMarqueeBar />
+      <FloatingBillboardFeature products={liveProducts} />
+      <DepartmentSwipeRail products={liveProducts} />
+      <DarkHotspotLookbook products={liveProducts} />
+      <SplitPostersSection />
+      <BestsellersPowerGrid products={liveProducts} />
+      <LuxuryBundleStrip products={liveProducts} />
+      <HorizontalReviewsStrip />
+      <CompactJournalStrip />
       <ShoppingConfidence />
     </main>
   );

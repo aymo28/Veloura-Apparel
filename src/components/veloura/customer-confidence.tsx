@@ -19,7 +19,7 @@ export function ShoppingConfidence() {
   const liveCoupons = couponsData?.coupons ?? [];
 
   return (
-    <section id="shopping-help" className="w-full border-t border-border bg-secondary scroll-mt-24">
+    <section id="shopping-help" className="w-full bg-background scroll-mt-24">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
           <div>

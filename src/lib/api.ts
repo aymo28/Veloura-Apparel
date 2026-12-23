@@ -89,7 +89,8 @@ export type PopupPayload = {
   active?: boolean;
 };
 
-export const API_URL = (import.meta.env['VITE_API_URL'] as string | undefined)?.replace(/\/$/, "") ?? "";
+const RAW_API_URL = (import.meta.env['VITE_API_URL'] as string | undefined)?.trim().replace(/\/$/, "") ?? "";
+export const API_URL = /yourdomain\.com/i.test(RAW_API_URL) ? "" : RAW_API_URL;
 export const apiEnabled = Boolean(API_URL);
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
